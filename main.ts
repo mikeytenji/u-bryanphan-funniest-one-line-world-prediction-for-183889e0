@@ -21,6 +21,19 @@ function validate(line: string): void {
   if (line.length < 1 || line.length > 180) {
     throw new Error("Entry must be between 1 and 180 characters.");
   }
+  const newlineCode = 10;
+  const carriageCode = 13;
+  const isMultiLine = [...line].some((char) => {
+    const code = char.codePointAt(0) as number;
+    return code === newlineCode || code === carriageCode;
+  });
+  if (isMultiLine) {
+    throw new Error("Entry must be exactly one line.");
+  }
+  const words = line.split(" ").filter((word) => word.length > 0);
+  if (words.length < 5) {
+    throw new Error("Entry must read as a full prediction, not a fragment.");
+  }
   const hasControlChar = [...line].some((char) => {
     const code = char.codePointAt(0) as number;
     return code < 32 || code === 127;
@@ -49,5 +62,8 @@ mkdirSync(outputDir, { recursive: true });
 const newline = String.fromCharCode(10);
 writeFileSync(join(outputDir, "entry.txt"), ENTRY_LINE + newline, "utf8");
 
+const wordCount = ENTRY_LINE.split(" ").filter((word) => word.length > 0).length;
+
 console.log(ENTRY_LINE);
 console.log("Characters: " + ENTRY_LINE.length);
+console.log("Words: " + wordCount);
