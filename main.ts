@@ -1,10 +1,11 @@
 // Funniest One-Line World Prediction for 2030
 //
-// The prediction: by 2030, AI will draft every apology for us, polished and
-// perfect. So the only proof a human actually meant it will be the mistakes
-// they deliberately leave in — a typo becomes the new signature of sincerity.
-// The joke lands because it is eerily plausible: the more flawless our words
-// get, the more we will trust the flaws.
+// The prediction: by 2030, connected health tracking will quietly report
+// the habits we lie about, and the dentist's chart will know the truth
+// before we sit down. The joke lands because it is eerily plausible: smart
+// brushes, gum scans, and AI charts are already close, so the only new
+// thing is the honesty. Everyone has panic-flossed on appointment morning;
+// by 2030, the record will say exactly how many times, and when.
 //
 // This program validates the one-line entry and writes it to entry.txt in
 // MAKEFUN_OUTPUT_DIR when that environment variable is set, otherwise to an
@@ -15,7 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ENTRY_LINE =
-  "In 2030, every apology will be AI-drafted, so sincerity will be measured by the typos you deliberately leave in.";
+  "In 2030, your dentist will know you flossed exactly twice since March — both times this morning.";
 
 function validate(line: string): void {
   if (line.length < 1 || line.length > 180) {
